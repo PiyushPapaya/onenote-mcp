@@ -446,7 +446,7 @@ export function adaptHtmlForOneNote(html: string): string {
     if (cell.tagName === "th") {
       const inner = $cell.html() ?? "";
       const style = $cell.attr("style");
-      $cell.replaceWith(`<td${style ? ` style="${style}"` : ""}><b>${inner}</b></td>`);
+      $cell.replaceWith(`<td${style ? ` style="${escapeHtml(style)}"` : ""}><b>${inner}</b></td>`);
     }
   });
   $("thead, tbody, tfoot").each((_, el) => {

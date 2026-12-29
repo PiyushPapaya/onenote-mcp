@@ -226,7 +226,7 @@ function applyTagSyntax(html: string): string {
         continue;
       }
       flush();
-      out.push(`<p data-tag="${tag}">${$(li).html() ?? ""}</p>`);
+      out.push(`<p data-tag="${escapeHtml(tag)}">${$(li).html() ?? ""}</p>`);
     }
     flush();
     $list.replaceWith(out.join(""));

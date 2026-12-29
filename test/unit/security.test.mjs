@@ -168,3 +168,12 @@ test("targets: an element id cannot widen the selection to other elements", () =
   assert.equal(targetSelector("#x", "img"), 'img[data-id="x"]');
   for (const s of ['x"], *, [id="', "x\\", 'x\n"]']) assert.throws(() => targetSelector(s), /Invalid target/);
 });
+
+test("a quote in a tag or cell style cannot add an attribute after sanitizing", () => {
+  const evil = "&quot; onclick=&quot;alert(1)";
+  for (const html of [
+    `<ul><li data-tag="to-do${evil}">a</li></ul>`,
+    `<table><tr><th style="color:red${evil}">a</th></tr></table>`,
+    `<table><tr><th align="left${evil}">a</th></tr></table>`,
+  ]) assert.doesNotMatch(composeBody(html, "html"), /" onclick=/);
+});
