@@ -6,6 +6,7 @@
 - Source: https://github.com/PiyushPapaya/onenote-mcp
 - Works with personal Microsoft accounts. Work and school accounts are supported but not yet confirmed with a real one.
 - Reading, searching, writing pages and exporting do not depend on Windows. Writing handwriting needs Windows with the OneNote desktop app and `ONENOTE_COM=on`.
+- Developed and used on Windows with Claude Code. Claude Desktop starts it, but full tests there, and of the double-click extension, are still open. On macOS and Linux only the automatic tests have run.
 - The user needs their own free app registration in Microsoft Entra (about five minutes).
 - There is no backend and no telemetry.
 
