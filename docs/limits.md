@@ -64,5 +64,6 @@ Most behaviour was checked by hand against a real personal account and OneNote d
 | Sign-in with a school or work account | Built and tested against a mock, not yet tried with a real one. |
 | An ink-only edit moves `lastModifiedDateTime` | It does not: Graph showed the old time hours later. With `ONENOTE_COM=on` the index also compares the times of desktop OneNote; without it such edits are missed until the page changes otherwise. |
 | `recognized_text` on real math notes | Windows reads single words at best and no formulas (three pages checked). Use `onenote_get_page_ink`. |
-| Claude Desktop | Starts the server (log of 2026-12-24); no tool call was made from it yet. |
+| Claude Desktop | Starts the server (log of 2026-12-24); no tool call was made from it yet. The extension of 0.9.0 was unpacked and started on Windows outside Claude Desktop, where it answered; installing it by double click is untested. |
+| macOS and Linux | The automatic tests pass on both. No one has reported on daily use yet. |
 | Graph ids in `onenote_desktop` | Translated through OneNote's web links. Checked on a personal account only. |

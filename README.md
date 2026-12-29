@@ -18,6 +18,7 @@
   <a href="#quick-start">Quick start</a> ·
   <a href="#what-it-can-do">What it can do</a> ·
   <a href="#how-it-works">How it works</a> ·
+  <a href="#other-onenote-servers">Comparison</a> ·
   <a href="#privacy-and-safety">Privacy</a> ·
   <a href="#questions">Questions</a> ·
   <a href="#documentation">Documentation</a>
@@ -30,8 +31,8 @@ the other so you can watch; normally each block appears at once. The chat line o
 
 OneNote is where a lot of notes end up and where few tools can follow. Half a page is typed, the rest is a pasted screenshot, a
 formula and something scribbled with a pen. This server gives Claude access to all of it. It runs on your own computer, signs in as
-you, and works with any app that speaks the [Model Context Protocol](https://modelcontextprotocol.io), such as Claude Code and the
-Claude desktop app.
+you, and speaks the standard [Model Context Protocol](https://modelcontextprotocol.io), so that apps such as Claude Code and the Claude
+desktop app can use it.
 
 Once it is set up, you just say what you want:
 
@@ -94,7 +95,7 @@ All 25 tools are described in [docs/tools.md](docs/tools.md).
 **2. Install,** in one of three ways.
 
 - **Claude Desktop, by double click.** Download [onenote-mcp.mcpb](https://github.com/PiyushPapaya/onenote-mcp/releases/latest/download/onenote-mcp.mcpb),
-  open it, and paste the ID. No terminal, no Node.js. The [guide](docs/claude-desktop.md) helps if something does not work.
+  open it, and paste the ID. No terminal, no Node.js. This way is new and needs [testers](docs/testing.md). The [guide](docs/claude-desktop.md) helps if something does not work.
 
 - **One command,** with [Node.js](https://nodejs.org) 22.16 or newer. It asks for the ID, signs you in, and adds the server to Claude Desktop and
   Claude Code.
@@ -165,12 +166,31 @@ OneNote desktop app, and the last one with a search index on your disk. The [arc
 
 - Microsoft allows about 400 OneNote requests an hour. Normal use stays below that, but the first index of a library with more than a
   thousand pages takes several hours. It continues where it stopped.
-- It is developed and used on Windows. Nobody has reported on macOS or Linux yet.
+- It is developed and used on Windows with Claude Code. On macOS and Linux only the automatic tests have run; nobody has reported on daily use.
+- Claude Desktop starts the server, but a full round of tests there is still open, and so is the double-click extension.
 - Password-protected sections cannot be read.
 - It has been checked by hand with a personal account. Work and school accounts are built in and tested against a simulated API only,
-  so [reports](https://github.com/PiyushPapaya/onenote-mcp/issues) are welcome.
+  so reports are very welcome: [how to test](docs/testing.md), 20 to 30 minutes.
 
 The full list is in [docs/limits.md](docs/limits.md).
+
+## Other OneNote servers
+
+There are several, and for some needs another one fits better. This table comes from reading their documentation and code on 29 December 2026; we did
+not run them. [Tell us](https://github.com/PiyushPapaya/onenote-mcp/issues) if something is wrong or out of date.
+
+| | OneNote MCP (this one) | [Softeria/<br>ms-365-mcp-server](https://github.com/Softeria/ms-365-mcp-server) | [Peteroooooooo/<br>local-onenote-mcp](https://github.com/Peteroooooooo/local-onenote-mcp) | [jacob-hartmann/<br>onenote-mcp](https://github.com/jacob-hartmann/onenote-mcp) | [20001602056/<br>onenote-mcp](https://github.com/20001602056/onenote-mcp) |
+| --- | --- | --- | --- | --- | --- |
+| **Shows handwriting to the AI** | Yes, on any system | No | Yes, as a picture of the page | No | No |
+| **Writes handwriting as real ink** | Yes, on Windows: text, formulas, circuits, plots | No | No tool for it | No | No |
+| **Finds handwriting by search** | Yes, once transcribed | No | Not as a feature | No | No |
+| **Searches inside pages** | Yes, local index | No OneNote tool for it | Yes, local index | Titles only | Yes, local index |
+| **Own Microsoft app needed** | **Yes** | No | No | Yes, with a client secret | No |
+| **Runs on** | Windows, macOS, Linux; ink writing on Windows | Windows, macOS, Linux | Windows with OneNote desktop | Windows, macOS, Linux | Windows, macOS, Linux |
+| **Also covers** | | Mail, calendar, files, Teams and more | | | |
+
+In short: take this one if you write with a pen, or want Claude to. Take Softeria's if you want all of Microsoft 365, and local-onenote-mcp if you are
+on Windows and do not want to sign in anywhere.
 
 ## Questions
 
@@ -200,7 +220,9 @@ Claude Code. Screenshots and ink need a model that can see images.
 | [OneNote desktop](docs/desktop.md) | Handwriting, sketches, templates and the rest of the Windows features |
 | [Configuration](docs/configuration.md) | Settings and environment variables |
 | [Limits](docs/limits.md) | What does not work, and why |
+| [Testing](docs/testing.md) | Try it on your computer and tell us how it went |
 | [Architecture](docs/architecture.md) | How the code is organised |
+| [Roadmap](ROADMAP.md) | What comes next |
 | [Changelog](CHANGELOG.md) | What changed in each version |
 | [For AI agents](llms-install.md) | Instructions with which an agent installs the server for you |
 

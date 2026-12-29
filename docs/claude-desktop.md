@@ -8,6 +8,8 @@ First [register your own Microsoft app](register-app.md). You need its Applicati
 
 ### The extension (no terminal)
 
+This way is new. If it fails or works for you, a short [test report](testing.md) helps.
+
 1. Download [onenote-mcp.mcpb](https://github.com/PiyushPapaya/onenote-mcp/releases/latest/download/onenote-mcp.mcpb).
 2. Double-click it. If nothing happens, open **Settings → Extensions → Advanced settings → Install Extension…** in Claude and choose the file.
 3. Paste the Application (client) ID. Leave **Account** at `consumers` for a personal account; for work or school enter the tenant ID.
