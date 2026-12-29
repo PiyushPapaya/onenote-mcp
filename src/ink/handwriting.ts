@@ -20,7 +20,7 @@ export interface HandwritingOptions {
 
 // Characters the fonts lack, written with ones they have.
 const SUBSTITUTES: Record<string, string> = {
-  "‘": "'", "’": "'", "‚": ",", "„": '"', "«": '"', "»": '"', "‑": "-", "•": "-", "\t": " ", "\u00a0": " ",
+  "‘": "'", "’": "'", "‚": ",", "„": '"', "«": '"', "»": '"', "‑": "-", "\t": " ", "\u00a0": " ",
 };
 
 /** Lays the text out in lines of ink words; coordinates start at 0/0 (top-left of the first line). */
