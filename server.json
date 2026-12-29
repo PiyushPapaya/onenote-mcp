@@ -1,0 +1,21 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.PiyushPapaya/onenote-mcp",
+  "description": "Read, search and write Microsoft OneNote, including screenshots, equations and handwriting.",
+  "websiteUrl": "https://piyushpapaya.github.io/onenote-mcp/",
+  "repository": { "url": "https://github.com/PiyushPapaya/onenote-mcp", "source": "github" },
+  "version": "0.9.0",
+  "packages": [
+    {
+      "registryType": "npm",
+      "identifier": "@piyushpapaya/onenote-mcp",
+      "version": "0.9.0",
+      "transport": { "type": "stdio" },
+      "environmentVariables": [
+        { "name": "ONENOTE_CLIENT_ID", "description": "Application (client) ID of your Microsoft Entra app registration", "isRequired": true, "format": "string", "isSecret": false },
+        { "name": "ONENOTE_TENANT_ID", "description": "consumers for a personal account, or the tenant ID of your organisation", "isRequired": false, "format": "string", "isSecret": false },
+        { "name": "ONENOTE_COM", "description": "on adds handwriting and the other OneNote desktop tools (Windows)", "isRequired": false, "format": "string", "isSecret": false }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+onenote-mcp
+Copyright (c) 2026 PiyushPapaya (MIT, see LICENSE)
+
+This project contains code derived from the following open-source projects.
+Each license text is kept in licenses/.
+
+- joshmaster2165/onenote-mcp, MIT, Copyright (c) 2026 joshmaster2165
+  Base of this project (auth, Graph client, OneNote layer, HTML conversion,
+  images, tools, prompts, e2e test harness). licenses/joshmaster2165.LICENSE
+
+Files that contain or follow code of another project start with an "Origin:" comment.
+
+- dovrosenberg/onenote-mcp, MIT, Copyright (c) dovrosenberg
+  src/ink/parse.ts, src/ink/render.ts, src/ink/fetch.ts follow its ink.ts / page-content.ts design
+  (namespace stripping, channel order, multipart split, byte-fit loop); code written fresh in TS.
+  licenses/dovrosenberg.LICENSE
+- cable729/inkterop, MIT, Copyright (c) 2026 Caleb (cable729): pressure outline idea in src/ink/render.ts (re-implemented).
+
+- chrislin8848/onenote-com-mcp and Peteroooooooo/local-onenote-mcp, MIT. src/com/** and src/tools/desktop.ts follow
+  their COM call patterns (GetHierarchy/UpdateHierarchy/DeleteHierarchy/MergeSections, ink recognizedText, Publish);
+  the code itself is new (TypeScript + PowerShell), no source text copied.
+
+- EDRipper/onenote-mcp and 20001602056/onenote-mcp, MIT. src/render/** follows their approach (system-browser launcher,
+  flowed page render with data: URI images); the code is new, no source text copied.
+
+- EMS single-line fonts (Sheldon B. Michaels, Windell H. Oskay), SIL Open Font License 1.1. src/ink/ink-fonts.ts holds a
+  modified form of three of them (built by scripts/build-ink-fonts.mjs). licenses/ink-fonts.OFL
+
+- Hershey Fonts (Dr. A. V. Hershey, U. S. National Bureau of Standards; data format by James Hurt, Cognition, Inc.).
+  Greek letters in src/ink/ink-fonts.ts, converted. licenses/hershey-fonts.txt

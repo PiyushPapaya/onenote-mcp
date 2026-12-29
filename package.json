@@ -1,0 +1,81 @@
+{
+  "name": "@piyushpapaya/onenote-mcp",
+  "version": "0.9.0",
+  "mcpName": "io.github.PiyushPapaya/onenote-mcp",
+  "description": "MCP server for Microsoft OneNote: read, search and write pages, screenshots, equations and handwriting with Claude.",
+  "keywords": [
+    "mcp",
+    "mcp-server",
+    "model-context-protocol",
+    "onenote",
+    "microsoft-graph",
+    "claude",
+    "handwriting",
+    "ink",
+    "latex"
+  ],
+  "author": "PiyushPapaya",
+  "license": "MIT",
+  "homepage": "https://piyushpapaya.github.io/onenote-mcp/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/PiyushPapaya/onenote-mcp.git"
+  },
+  "bugs": "https://github.com/PiyushPapaya/onenote-mcp/issues",
+  "type": "module",
+  "bin": {
+    "onenote-mcp": "dist/index.js"
+  },
+  "main": "dist/index.js",
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE",
+    "NOTICE",
+    "licenses"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "engines": {
+    "node": ">=22.16"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "dev": "tsc -p tsconfig.json --watch",
+    "start": "node dist/index.js",
+    "login": "node dist/index.js login",
+    "test": "npm run build && node --test \"test/**/*.test.mjs\"",
+    "prepublishOnly": "npm test",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "readme-media": "npm run build && node scripts/readme-media/build.mjs && node scripts/readme-media/live.mjs && node scripts/readme-media/card.mjs",
+    "site": "node scripts/build-site.mjs",
+    "icon": "node scripts/build-icon.mjs",
+    "mcpb": "npm run build && node scripts/build-mcpb.mjs"
+  },
+  "dependencies": {
+    "@azure/msal-node": "7.2.2",
+    "@modelcontextprotocol/sdk": "1.32.2",
+    "cheerio": "1.2.0",
+    "fast-xml-parser": "5.12.1",
+    "marked": "18.1.1",
+    "mathml-to-latex": "1.8.0",
+    "sharp": "0.35.5",
+    "temml": "0.14.0",
+    "turndown": "7.2.5",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@anthropic-ai/mcpb": "2.1.2",
+    "@types/node": "26.6.5",
+    "@types/turndown": "5.0.6",
+    "typescript": "5.8.3"
+  },
+  "optionalDependencies": {
+    "mermaid": "12.3.0",
+    "playwright-core": "1.65.1"
+  },
+  "overrides": {
+    "parse5": "8.1.1"
+  }
+}

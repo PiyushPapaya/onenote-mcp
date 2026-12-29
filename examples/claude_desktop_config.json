@@ -1,0 +1,13 @@
+{
+  "mcpServers": {
+    "onenote": {
+      "command": "C:\\Program Files\\nodejs\\node.exe",
+      "args": ["C:\\absolute\\path\\to\\onenote-mcp\\dist\\index.js"],
+      "env": {
+        "ONENOTE_CLIENT_ID": "<application-client-id>",
+        "ONENOTE_TENANT_ID": "consumers",
+        "ONENOTE_COM": "off"
+      }
+    }
+  }
+}
