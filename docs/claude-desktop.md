@@ -57,7 +57,7 @@ name is enough. Before every change, a copy of the page is saved, so you can say
 
 Claude Desktop asks for permission before it uses a tool. For reading, you can choose to always allow it.
 
-**A tip for daily use:** in a Claude project, write one line into the instructions, for example "My journal is in *Personal / Journal*, one page
+For daily use, write one line into the instructions of a Claude project, for example "My journal is in *Personal / Journal*, one page
 per day." Then "add to my journal" is enough.
 
 ## Add it by hand

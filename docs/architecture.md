@@ -38,7 +38,7 @@ A TypeScript program for Node.js that speaks MCP over stdio. `tsc` compiles `src
 4. A copy of the page goes to `versions.sqlite`. If that fails, nothing is written.
 5. Only the changed elements are sent. Replacing a whole body is refused while the page has ink or images that would be lost.
 
-## Decisions worth knowing
+## Design decisions
 
 - Writes are repeated only after 429 (throttled) and for a page created seconds ago. After a timeout or a 5xx answer the write may have
   happened, so the server says that instead of creating a second page.

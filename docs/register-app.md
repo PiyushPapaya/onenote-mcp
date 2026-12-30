@@ -1,7 +1,7 @@
 # Register your own Microsoft app
 
 Microsoft lets a program into your OneNote only if it is registered. You register your own, free of charge, and get an ID that you
-give to OneNote MCP. No server, no code and no password is involved, and nobody else can use your registration to see your notes.
+give to OneNote MCP. You do not need a server, code or a password for this, and nobody else can use your registration to see your notes.
 
 It takes about five minutes, or about ten if you need a directory first.
 
@@ -49,7 +49,7 @@ You do not need a client secret or a certificate. If a page offers you one, skip
 - Claude Desktop extension: paste it into the field **Application (client) ID**.
 - Everything else: `onenote-mcp setup` asks for it.
 
-The ID is not a password. It is still yours, so there is no reason to publish it.
+The ID is not a password, but there is no reason to publish it.
 
 ## With the Azure CLI
 

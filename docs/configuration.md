@@ -50,4 +50,4 @@ The Graph tools need none of these.
   `playwright-core` + `mermaid` packages (installed with `npm install`). No browser is downloaded. Without a browser the tools return a clear error.
 - **Word export:** install [pandoc](https://pandoc.org) or set `ONENOTE_PANDOC`.
 - **Smart App Control:** the only native dependency is `sharp` (image/ink rendering), pinned exactly. If Smart App Control blocks its
-  binary after an update, stay on the pinned version. No other native addons are used (no keytar, no DPAPI module).
+  binary after an update, stay on the pinned version.

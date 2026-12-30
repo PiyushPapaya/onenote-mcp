@@ -11,7 +11,7 @@ Reports from macOS, from work and school accounts and from Claude Desktop help m
 
 ## Changing code
 
-New here? Look for [good first issues](https://github.com/PiyushPapaya/onenote-mcp/labels/good%20first%20issue). [ROADMAP.md](ROADMAP.md) says where this is going.
+For a first change, look at the [good first issues](https://github.com/PiyushPapaya/onenote-mcp/labels/good%20first%20issue). [ROADMAP.md](ROADMAP.md) says where this is going.
 
 ```bash
 npm install

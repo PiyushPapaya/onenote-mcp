@@ -73,7 +73,7 @@ everything (error 20266). Full-text search therefore uses a local SQLite index p
 
 - Each call fetches up to `max_pages` changed pages and stops after about 40 seconds, so it never runs into a client timeout.
   Call it again until it reports `0 remaining` and no sections left; progress is kept between calls.
-- Microsoft allows about **400 OneNote requests per hour** per user and app, and throttles bursts (HTTP 429). The server keeps its own
+- Microsoft allows about 400 OneNote requests per hour per user and app, and throttles bursts (HTTP 429). The server keeps its own
   count across restarts and stops a sync before the limit or at the first 429. Indexing a library of 1,000+ pages therefore takes
   several hours the first time; later syncs only re-read changed pages and are cheap.
 - Graph does not notice edits that only change ink. With `ONENOTE_COM=on` the sync also compares the page times of desktop OneNote.

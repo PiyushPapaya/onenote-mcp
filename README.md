@@ -2,7 +2,7 @@
 <h1 align="center">OneNote MCP</h1>
 
 <p align="center">
-  <b>Claude reads your Microsoft OneNote, handwriting included. And it writes back, in real ink.</b><br>
+  <b>Claude reads your Microsoft OneNote, handwriting included, and writes back in real ink.</b><br>
   A free, open-source MCP server that runs on your own computer.
 </p>
 
@@ -29,12 +29,12 @@
 <sub>A screen recording of OneNote on Windows, slowed down 2.4 times ([video](docs/images/demo-live.mp4)). The strokes are sent one after
 the other so you can watch; normally each block appears at once. The chat line on top was added.</sub>
 
-OneNote is where a lot of notes end up and where few tools can follow. Half a page is typed, the rest is a pasted screenshot, a
+A lot of notes end up in OneNote, and few tools can follow them there. Half a page is typed, the rest is a pasted screenshot, a
 formula and something scribbled with a pen. This server gives Claude access to all of it. It runs on your own computer, signs in as
 you, and speaks the standard [Model Context Protocol](https://modelcontextprotocol.io), so that apps such as Claude Code and the Claude
 desktop app can use it.
 
-Once it is set up, you just say what you want:
+Once it is set up, say what you want in your own words:
 
 - "Look in my *Work* notebook and add to Monday's notes that Anna takes over the budget."
 - "Summarise everything in *Work / Meeting notes* from the last 7 days."
@@ -56,7 +56,7 @@ search index is updated, the page can be found by what you wrote on it.
 
 ### It writes real OneNote pages
 
-Claude writes Markdown. OneNote gets native equations, tables, diagrams and to-do boxes you can tick.
+Claude writes Markdown, and OneNote gets native equations, tables, diagrams and to-do boxes you can tick.
 
 ![Markdown on the left turns into a OneNote page on the right](docs/images/demo-report.gif)
 
@@ -78,12 +78,12 @@ off until you [turn it on](docs/desktop.md).
 
 | | On any computer | With OneNote desktop on Windows |
 | --- | --- | --- |
-| **Read** | Text, tables, tags, equations, screenshots, handwriting | Equations and ink that Microsoft's API leaves out |
-| **Search** | Full text, tags, transcribed handwriting | Notices pages where only the ink changed |
-| **Write** | Pages from Markdown with formulas, images and Mermaid diagrams; edit text, tables and images | Handwriting (also in your own hand), circuits and plots, text and images at any position |
-| **Organise** | Create, copy, move and delete pages | Rename, reorder, page templates, links to paragraphs |
-| **Export** | Markdown, Word, PDF, PNG, Anki cards | OneNote's own PDF and Word export |
-| **Undo** | A copy of the page before every change | OneNote's own backups |
+| Read | Text, tables, tags, equations, screenshots, handwriting | Equations and ink that Microsoft's API leaves out |
+| Search | Full text, tags, transcribed handwriting | Notices pages where only the ink changed |
+| Write | Pages from Markdown with formulas, images and Mermaid diagrams; edit text, tables and images | Handwriting (also in your own hand), circuits and plots, text and images at any position |
+| Organise | Create, copy, move and delete pages | Rename, reorder, page templates, links to paragraphs |
+| Export | Markdown, Word, PDF, PNG, Anki cards | OneNote's own PDF and Word export |
+| Undo | A copy of the page before every change | OneNote's own backups |
 
 All 25 tools are described in [docs/tools.md](docs/tools.md).
 
@@ -181,15 +181,15 @@ not run them. [Tell us](https://github.com/PiyushPapaya/onenote-mcp/issues) if s
 
 | | OneNote MCP (this one) | [Softeria/<br>ms-365-mcp-server](https://github.com/Softeria/ms-365-mcp-server) | [Peteroooooooo/<br>local-onenote-mcp](https://github.com/Peteroooooooo/local-onenote-mcp) | [jacob-hartmann/<br>onenote-mcp](https://github.com/jacob-hartmann/onenote-mcp) | [20001602056/<br>onenote-mcp](https://github.com/20001602056/onenote-mcp) |
 | --- | --- | --- | --- | --- | --- |
-| **Shows handwriting to the AI** | Yes, on any system | No | Yes, as a picture of the page | No | No |
-| **Writes handwriting as real ink** | Yes, on Windows: text, formulas, circuits, plots | No | No tool for it | No | No |
-| **Finds handwriting by search** | Yes, once transcribed | No | Not as a feature | No | No |
-| **Searches inside pages** | Yes, local index | No OneNote tool for it | Yes, local index | Titles only | Yes, local index |
-| **Own Microsoft app needed** | **Yes** | No | No | Yes, with a client secret | No |
-| **Runs on** | Windows, macOS, Linux; ink writing on Windows | Windows, macOS, Linux | Windows with OneNote desktop | Windows, macOS, Linux | Windows, macOS, Linux |
-| **Also covers** | | Mail, calendar, files, Teams and more | | | |
+| Shows handwriting to the AI | Yes, on any system | No | Yes, as a picture of the page | No | No |
+| Writes handwriting as real ink | Yes, on Windows: text, formulas, circuits, plots | No | No tool for it | No | No |
+| Finds handwriting by search | Yes, once transcribed | No | Not as a feature | No | No |
+| Searches inside pages | Yes, local index | No OneNote tool for it | Yes, local index | Titles only | Yes, local index |
+| Own Microsoft app needed | Yes | No | No | Yes, with a client secret | No |
+| Runs on | Windows, macOS, Linux; ink writing on Windows | Windows, macOS, Linux | Windows with OneNote desktop | Windows, macOS, Linux | Windows, macOS, Linux |
+| Also covers | | Mail, calendar, files, Teams and more | | | |
 
-In short: take this one if you write with a pen, or want Claude to. Take Softeria's if you want all of Microsoft 365, and local-onenote-mcp if you are
+Take this one if you write with a pen, or want Claude to. Take Softeria's if you want all of Microsoft 365, and local-onenote-mcp if you are
 on Windows and do not want to sign in anywhere.
 
 ## Questions

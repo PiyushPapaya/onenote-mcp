@@ -1,6 +1,6 @@
 # Roadmap
 
-Plans, not promises. Ideas and objections are welcome in the [discussions](https://github.com/PiyushPapaya/onenote-mcp/discussions).
+These plans can change. Ideas and objections are welcome in the [discussions](https://github.com/PiyushPapaya/onenote-mcp/discussions).
 
 **Next: make sure it works for others**
 
