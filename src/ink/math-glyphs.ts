@@ -1,4 +1,4 @@
-// Pen strokes for mathematical signs the handwriting fonts lack. Same units as ink-fonts: 1000 per em, y up, base line 0,
+// Pen strokes for letters and signs the handwriting fonts lack. Same units as ink-fonts: 1000 per em, y up, base line 0,
 // capitals about 680 high, the math axis (middle of + and =) at 260.
 import type { Glyph } from "./ink-fonts.js";
 
@@ -94,6 +94,17 @@ export const MATH_GLYPHS: Record<string, Glyph> = {
   "ℏ": [560, "120 700 120 0", `120 300 ${arc(280, 300, 150, 140, 150, 0)} 430 0`, "40 520 300 600"],
   "θ": [520, arc(260, 330, 170, 350, 90, 450), "100 330 420 330"],
   "°": [320, arc(160, 600, 90, 90, 90, 450)],
+  "§": [
+    480,
+    "390 590 340 655 240 680 140 650 95 580 105 515 155 455 325 355 390 290 390 210 325 145",
+    "155 455 90 390 90 310 155 245 325 145 375 85 385 20 340 -50 240 -80 140 -55 90 10",
+  ],
+  "œ": [720, arc(210, 210, 150, 210, 0, 360), `360 210 ${arc(510, 210, 150, 210, 5, 320)}`],
+  "ł": [340, "190 680 150 120 155 40 190 5 260 25", "45 245 295 405"],
+  "✓": [640, "60 280 145 180 215 50 380 350 580 610"],
+  "✗": [560, "85 520 220 360 465 30", "485 550 270 300 75 20"],
+  "★": [740, "175 55 370 655 565 55 55 425 685 425 175 55"],
+  "•": [360, `${arc(180, 260, 64, 64, 0, 360)} ${arc(180, 260, 32, 32, 0, 360)} 180 260`],
 };
 
 /** Other code points for the same sign. */

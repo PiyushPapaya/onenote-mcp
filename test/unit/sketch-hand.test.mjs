@@ -57,6 +57,21 @@ test("sketch circuit: every part type draws, wrong input is refused", () => {
   assert.throws(() => sketch({}, BOX), /functions, phasors or parts/);
 });
 
+test("handwriting: every hand writes section numbers, ligatures and marks", () => {
+  for (const style of ["casual", "print", "cursive"]) {
+    const o = { style, size: 20, width: 300, lineSpacing: 30 };
+    for (const text of ["§ 3", "§ œ ł ✓ ✗ ★ •"]) {
+      const words = handwrite(text, o).flat();
+      assert.deepEqual(words.map((w) => w.text), text.split(" "), style);
+      for (const { text: ch, strokes } of words) {
+        assert.ok(strokes.length > 0, `${style} ${ch}`);
+        for (const s of strokes) assert.ok(s.length >= 2 && s.every((p) => p.every(Number.isFinite)), `${style} ${ch}`);
+      }
+    }
+    assert.notDeepEqual(handwrite("•", o)[0][0].strokes, handwrite("-", o)[0][0].strokes, style);
+  }
+});
+
 const stroke = (...points) => ({ points: points.map(([x, y]) => ({ x, y })), color: "#000", width: 1, opacity: 1, highlighter: false });
 
 test("own hand: strokes become letters, dots join, labels give glyphs that write_ink uses", async () => {
