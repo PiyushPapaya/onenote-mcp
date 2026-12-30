@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Updated the Microsoft sign-in library, the MCP SDK, the XML and Markdown parsers, and Playwright.
+
 ## 0.10.0 (2026-12-30)
 
 **Security**
