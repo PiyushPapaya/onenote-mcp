@@ -11,6 +11,7 @@
   <a href="LICENSE"><img alt="MIT license" src="https://img.shields.io/badge/license-MIT-blue"></a>
   <img alt="Node.js 22.16 or newer" src="https://img.shields.io/badge/node-%E2%89%A5%2022.16-339933">
   <a href="https://modelcontextprotocol.io"><img alt="Model Context Protocol" src="https://img.shields.io/badge/MCP-server-7719aa"></a>
+  <a href="https://glama.ai/mcp/servers/PiyushPapaya/onenote-mcp"><img alt="OneNote MCP on Glama" src="https://glama.ai/mcp/servers/PiyushPapaya/onenote-mcp/badges/score.svg"></a>
 </p>
 
 <p align="center">
