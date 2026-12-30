@@ -1,5 +1,17 @@
 # Changelog
 
+## 0.10.0 (2026-12-30)
+
+**Security**
+
+- Cheerio, which reads the HTML of pages, is now part of the package, with domutils 4.1.2 and css-what 8.1.0. The versions that Cheerio asks for have
+  known vulnerabilities, for example with deeply nested pages. `npm audit` finds nothing in an installed package any more.
+
+**Installing**
+
+- Mermaid is no longer installed with the server: it brought more than 100 packages that most people never use. For Mermaid diagrams, run
+  `npm install -g mermaid@12.3.0`. The extension for Claude Desktop still brings it.
+
 ## 0.9.0 (2026-12-29)
 
 **Everyday language**

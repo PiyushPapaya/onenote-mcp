@@ -1,5 +1,5 @@
 import { metafileSupported } from "../images/metafile.js";
-import * as cheerio from "cheerio";
+import * as cheerio from "../vendor/cheerio.js";
 import { marked, type Marked } from "marked";
 import TurndownService from "turndown";
 import { MathMLToLaTeX } from "mathml-to-latex";

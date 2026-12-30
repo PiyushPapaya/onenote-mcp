@@ -1,5 +1,5 @@
 // LaTeX -> handwritten formula: the MathML tree from temml is laid out with pen strokes instead of a math font.
-import * as cheerio from "cheerio";
+import * as cheerio from "../vendor/cheerio.js";
 import type { Element } from "domhandler";
 import { texToMathml } from "../content/compose.js";
 import { type Box, line, type Pen, place, row, scaleY } from "./pen.js";

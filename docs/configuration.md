@@ -47,7 +47,9 @@ which images it skipped, so Claude can fetch them one at a time.
 The Graph tools need none of these.
 
 - **PDF/PNG export and Mermaid diagrams:** need Google Chrome (or Edge, or `ONENOTE_BROWSER=<path to browser>`) and the optional
-  `playwright-core` + `mermaid` packages (installed with `npm install`). No browser is downloaded. Without a browser the tools return a clear error.
+  `playwright-core` package (installed with `npm install`). No browser is downloaded. Without a browser the tools return a clear error.
+- **Mermaid diagrams** also need `npm install -g mermaid@12.3.0`, next to a server that was installed with `-g`. The extension for Claude Desktop
+  brings it.
 - **Word export:** install [pandoc](https://pandoc.org) or set `ONENOTE_PANDOC`.
 - **Smart App Control:** the only native dependency is `sharp` (image/ink rendering), pinned exactly. If Smart App Control blocks its
   binary after an update, stay on the pinned version.

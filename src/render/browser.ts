@@ -40,6 +40,14 @@ export async function offlineContext(browser: Browser, js: boolean) {
   return ctx;
 }
 
+function mermaidFile(): string {
+  try {
+    return createRequire(import.meta.url).resolve("mermaid/dist/mermaid.min.js");
+  } catch {
+    throw new RendererUnavailableError("Mermaid diagrams need the package mermaid. Install it next to the server: npm install -g mermaid@12.3.0");
+  }
+}
+
 const fence = /^```(mermaid|svg)[^\n]*\n([\s\S]*?)\n```[ \t]*$/gm;
 
 /** Replaces ```mermaid / ```svg fences in Markdown by inline PNG images (data: URIs). No fence: no browser needed. */
@@ -49,12 +57,13 @@ export async function prerenderDiagrams(md: string): Promise<string> {
   const pngs = new Map<string, Buffer>();
   const mermaids = found.filter((m) => m[1] === "mermaid");
   if (mermaids.length) {
+    const mermaid = mermaidFile();
     const browser = await launchBrowser();
     try {
       const ctx = await offlineContext(browser, true);
       const page = await ctx.newPage();
       await page.setContent('<html><body style="margin:0;background:#fff"><div id="out"></div></body></html>');
-      await page.addScriptTag({ path: createRequire(import.meta.url).resolve("mermaid/dist/mermaid.min.js") });
+      await page.addScriptTag({ path: mermaid });
       await page.evaluate(() => (globalThis as any).mermaid.initialize({ startOnLoad: false, securityLevel: "strict" }));
       for (const [i, m] of mermaids.entries()) {
         try {

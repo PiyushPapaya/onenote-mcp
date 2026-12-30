@@ -4,7 +4,7 @@
 import { createHash } from "node:crypto";
 import { DatabaseSync } from "node:sqlite";
 import path from "node:path";
-import * as cheerio from "cheerio";
+import * as cheerio from "../vendor/cheerio.js";
 import type { OneNote } from "../onenote/pages.js";
 
 const DAY = 86_400_000;

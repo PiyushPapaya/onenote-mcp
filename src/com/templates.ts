@@ -3,7 +3,7 @@
 // the name OneNote shows in its template pane, so templates saved here appear there and the other way round.
 import fs from "node:fs/promises";
 import path from "node:path";
-import * as cheerio from "cheerio";
+import * as cheerio from "../vendor/cheerio.js";
 import type { ComRunner } from "./bridge.js";
 
 const PAGES = 4;

@@ -1,6 +1,6 @@
 // Graph leaves some equations out of a page's HTML (e.g. a sum with a binomial coefficient), without any sign.
 // The desktop page XML has them: they are put back into the HTML where they stand in the text.
-import * as cheerio from "cheerio";
+import * as cheerio from "../vendor/cheerio.js";
 
 /** Stands for a formula that both sides have. */
 const MATH = "\ue000";

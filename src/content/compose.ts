@@ -1,4 +1,4 @@
-import * as cheerio from "cheerio";
+import * as cheerio from "../vendor/cheerio.js";
 import temml from "temml";
 import { Marked } from "marked";
 import { adaptHtmlForOneNote, escapeHtml, loadFragment, markdownToOneNoteHtml } from "./html.js";

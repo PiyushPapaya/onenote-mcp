@@ -1,7 +1,7 @@
 // Page -> self-contained flowed HTML for PDF/PNG export. Idea after 20001602056/onenote-mcp
 // lib/export.js localizeResources/renderPage (MIT); code is new. Outline positioning is dropped, images are inlined
 // as data: URIs (never a token in a URL), ink is drawn as an SVG under the content.
-import * as cheerio from "cheerio";
+import * as cheerio from "../vendor/cheerio.js";
 import sharp from "sharp";
 import type { OneNote } from "../onenote/pages.js";
 import { metafileToPng } from "../images/metafile.js";

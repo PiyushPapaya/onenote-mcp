@@ -1,5 +1,5 @@
 // Desktop page content edits over COM (UpdatePageContent with one:Page XML). COM ids are NOT Graph ids.
-import * as cheerio from "cheerio";
+import * as cheerio from "../vendor/cheerio.js";
 import type { ComRunner } from "./bridge.js";
 import { INLINE_MATH, texToDesktopMath } from "../content/compose.js";
 import type { InkWord } from "../ink/handwriting.js";

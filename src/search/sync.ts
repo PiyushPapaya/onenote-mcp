@@ -1,6 +1,6 @@
 // Index sync: re-fetch only pages whose lastModified changed; resumable (the diff is recomputed each run);
 // stops before the hourly request budget is gone.
-import * as cheerio from "cheerio";
+import * as cheerio from "../vendor/cheerio.js";
 import type { DatabaseSync } from "node:sqlite";
 import { parsePageHtml } from "../content/html.js";
 import { GraphError } from "../graph/client.js";

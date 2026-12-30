@@ -1,7 +1,7 @@
 // Desktop hierarchy operations on top of a ComRunner. The calls (GetHierarchy / UpdateHierarchy / DeleteHierarchy /
 // MergeSections) follow chrislin8848/onenote-com-mcp and Peteroooooooo/local-onenote-mcp (both MIT); code is new.
 // COM ids are NOT Graph ids; toComId translates.
-import * as cheerio from "cheerio";
+import * as cheerio from "../vendor/cheerio.js";
 import type { ComRunner } from "./bridge.js";
 
 const NS = "http://schemas.microsoft.com/office/onenote/2013/onenote";

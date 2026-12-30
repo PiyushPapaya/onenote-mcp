@@ -28,3 +28,6 @@ Files that contain or follow code of another project start with an "Origin:" com
 
 - Hershey Fonts (Dr. A. V. Hershey, U. S. National Bureau of Standards; data format by James Hurt, Cognition, Inc.).
   Greek letters in src/ink/ink-fonts.ts, converted. licenses/hershey-fonts.txt
+
+- Cheerio and the packages it needs, MIT, BSD-2-Clause and ISC. Bundled, unchanged, into dist/vendor/cheerio.js by
+  scripts/bundle-cheerio.mjs. Versions and license texts: dist/vendor/cheerio.LICENSES.txt

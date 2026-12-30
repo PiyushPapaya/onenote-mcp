@@ -1,6 +1,6 @@
 {
   "name": "@piyushpapaya/onenote-mcp",
-  "version": "0.9.0",
+  "version": "0.10.0",
   "mcpName": "io.github.PiyushPapaya/onenote-mcp",
   "description": "MCP server for Microsoft OneNote: read, search and write pages, screenshots, equations and handwriting with Claude.",
   "keywords": [
@@ -41,8 +41,8 @@
     "node": ">=22.16"
   },
   "scripts": {
-    "build": "tsc -p tsconfig.json",
-    "dev": "tsc -p tsconfig.json --watch",
+    "build": "node scripts/bundle-cheerio.mjs && tsc -p tsconfig.json",
+    "dev": "node scripts/bundle-cheerio.mjs && tsc -p tsconfig.json --watch",
     "start": "node dist/index.js",
     "login": "node dist/index.js login",
     "test": "npm run build && node --test \"test/**/*.test.mjs\"",
@@ -56,7 +56,6 @@
   "dependencies": {
     "@azure/msal-node": "7.2.2",
     "@modelcontextprotocol/sdk": "1.32.2",
-    "cheerio": "1.2.0",
     "fast-xml-parser": "5.12.1",
     "marked": "18.1.1",
     "mathml-to-latex": "1.8.0",
@@ -69,13 +68,18 @@
     "@anthropic-ai/mcpb": "2.1.2",
     "@types/node": "26.6.5",
     "@types/turndown": "5.0.6",
+    "cheerio": "1.2.0",
+    "esbuild": "0.28.2",
+    "mermaid": "12.3.0",
     "typescript": "5.8.3"
   },
   "optionalDependencies": {
-    "mermaid": "12.3.0",
     "playwright-core": "1.65.1"
   },
   "overrides": {
-    "parse5": "8.1.1"
+    "parse5": "8.1.1",
+    "domutils": "4.1.2",
+    "css-what": "8.1.0",
+    "encoding-sniffer": "1.0.2"
   }
 }
