@@ -12,7 +12,7 @@ plot: {"functions":["sin(x)",{"f":"x^2/4","label":"f","color":"#c00000","dashed"
 phasors: {"phasors":[{"label":"U","r":5,"deg":0},{"label":"I","r":3,"deg":-40,"color":"#c00000"},{"label":"U_L","r":2,"deg":90,"from":"U"}]}
   from sets the start to the tip of an earlier phasor. Give all phasors of one drawing in comparable lengths.
 circuit: {"parts":[{"type":"V","from":[0,2],"to":[0,0],"label":"U_0"},{"type":"wire","from":[0,2],"to":[1,2]},{"type":"R","from":[1,2],"to":[3,2],"label":"R_1","u":"U_1","i":"I"},{"type":"C","from":[3,2],"to":[3,0]},{"type":"wire","from":[0,0],"to":[3,0]},{"type":"ground","from":[0,0]}]}
-  Grid units, y grows upwards. type: wire R C L V I Z D switch lamp (from, to), ground node terminal (from only). u: voltage arrow, i: current arrow, both in the direction from -> to.
+  Grid units, y grows upwards. type: wire R C L V I Z D switch lamp fuse motor (from, to), ground node terminal (from only). u: voltage arrow, i: current arrow, both in the direction from -> to.
   Parts need a length of 1.5 to 2 units; draw every connection as a wire. Crossing wires connect only at a node.`;
 
 const INK = "#000000";
@@ -238,7 +238,7 @@ function phasors(spec: any, box: SketchBox, paper: Paper): void {
   }
 }
 
-const TWO_ENDS = ["wire", "R", "C", "L", "V", "I", "Z", "D", "switch", "lamp"];
+const TWO_ENDS = ["wire", "R", "C", "L", "V", "I", "Z", "D", "switch", "lamp", "fuse", "motor"];
 const ONE_END = ["ground", "node", "terminal"];
 
 function circuit(spec: any, box: SketchBox, paper: Paper): void {
@@ -282,7 +282,8 @@ function circuit(spec: any, box: SketchBox, paper: Paper): void {
     const mid: XY = [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2];
     /** along the part, and across it towards the label side; from the middle. */
     const q = (t: number, v: number): XY => [mid[0] + d[0] * t + s[0] * v, mid[1] + d[1] * t + s[1] * v];
-    const half = p.type === "wire" ? 0 : p.type === "C" ? 3 : p.type === "V" || p.type === "I" || p.type === "lamp" ? h * 0.75 : p.type === "D" ? w * 1.2 : h;
+    const round = ["V", "I", "lamp", "motor"].includes(p.type);
+    const half = p.type === "wire" ? 0 : p.type === "C" ? 3 : round ? h * 0.75 : p.type === "D" ? w * 1.2 : h;
     if (half * 2 > len) throw new Error(`${p.type} at [${p.from}] is too short for its symbol: use a length of 1.5 to 2 units.`);
     const ends = () => (paper.line(c, a, q(-half, 0)), paper.line(c, q(half, 0), b));
     switch (p.type) {
@@ -291,7 +292,9 @@ function circuit(spec: any, box: SketchBox, paper: Paper): void {
         break;
       case "R":
       case "Z":
-        ends();
+      case "fuse":
+        if (p.type === "fuse") paper.line(c, a, b);
+        else ends();
         paper.add(c, [q(-h, -w), q(h, -w), q(h, w), q(-h, w), q(-h, -w)]);
         break;
       case "C":
@@ -316,6 +319,14 @@ function circuit(spec: any, box: SketchBox, paper: Paper): void {
         paper.circle(c, mid, half);
         paper.line(c, q(0, -half), q(0, half));
         break;
+      case "motor": {
+        ends();
+        paper.circle(c, mid, half);
+        // Keep the M upright even on vertical or reversed leads.
+        const [x, y] = mid, r = half * 0.48;
+        paper.add(c, [[x - r, y + r], [x - r, y - r], [x, y], [x + r, y - r], [x + r, y + r]]);
+        break;
+      }
       case "lamp":
         ends();
         paper.circle(c, mid, half);
@@ -333,7 +344,7 @@ function circuit(spec: any, box: SketchBox, paper: Paper): void {
         paper.dot(c, q(h, 0), 1.4);
         break;
     }
-    const top = p.type === "wire" ? 0 : p.type === "V" || p.type === "I" || p.type === "lamp" ? half : p.type === "C" ? h * 0.7 : p.type === "switch" ? h * 0.8 : w;
+    const top = p.type === "wire" ? 0 : round ? half : p.type === "C" ? h * 0.7 : p.type === "switch" ? h * 0.8 : w;
     const [lx, ly] = [Math.round(s[0]), Math.round(s[1])];
     paper.label(c, p.label, q(0, top + 4), lx, ly);
     // Voltage arrow on the other side of the part, current arrow on the wire before it.

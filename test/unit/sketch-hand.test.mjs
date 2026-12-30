@@ -5,7 +5,7 @@ import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import { compile } from "../../dist/ink/expression.js";
-import { sketch } from "../../dist/ink/sketch.js";
+import { sketch, SKETCH_HELP } from "../../dist/ink/sketch.js";
 import { handwrite } from "../../dist/ink/handwriting.js";
 import { findLetters, learnLetters, letterSheets, loadHand } from "../../dist/ink/own-hand.js";
 import { ankiFile } from "../../dist/tools/study.js";
@@ -47,14 +47,35 @@ test("sketch phasors: true angles and lengths, chained start", () => {
 });
 
 test("sketch circuit: every part type draws, wrong input is refused", () => {
-  const two = ["wire", "R", "C", "L", "V", "I", "Z", "D", "switch", "lamp"];
+  const two = ["wire", "R", "C", "L", "V", "I", "Z", "D", "switch", "lamp", "fuse", "motor"];
   const parts = two.map((type, k) => ({ type, from: [k * 2, 0], to: [k * 2 + 2, 0], label: "X_1", u: "U", i: "I" }));
-  const drawn = sketch({ parts: [...parts, { type: "ground", from: [0, 0] }, { type: "node", from: [2, 0] }, { type: "terminal", from: [20, 0], label: "a" }] }, { x: 20, y: 20, width: 900, height: 200 });
+  const drawn = sketch({ parts: [...parts, { type: "ground", from: [0, 0] }, { type: "node", from: [2, 0] }, { type: "terminal", from: [two.length * 2, 0], label: "a" }] }, { x: 20, y: 20, width: 900, height: 200 });
   assert.deepEqual(drawn.map((p) => p.color).sort(), ["#000000", "#1f4e9e", "#c00000"]);
   assert.ok(strokesOf(drawn).flat().every((p) => p.every(Number.isFinite)));
   assert.throws(() => sketch({ parts: [{ type: "transistor", from: [0, 0], to: [1, 0] }] }, BOX), /type must be one of/);
   assert.throws(() => sketch({ parts: [{ type: "R", from: [0, 0], to: [0, 0] }] }, BOX), /same point/);
   assert.throws(() => sketch({}, BOX), /functions, phasors or parts/);
+});
+
+test("sketch circuit: the fuse has a through wire and the motor M stays upright", () => {
+  const draw = (type, to, label) => strokesOf(sketch({ parts: [{ type, from: [0, 0], to, label }] }, BOX));
+  for (const type of ["fuse", "motor"]) {
+    assert.ok(SKETCH_HELP.includes(type));
+    assert.ok(draw(type, [2, 0], "X_1").length > draw(type, [2, 0]).length);
+    assert.throws(() => draw(type, [0, 0]), /same point/);
+  }
+  const [wire, body] = draw("fuse", [2, 0]);
+  assert.deepEqual(body[0], body.at(-1));
+  assert.ok(wire[0][0] < body[0][0] && wire.at(-1)[0] > body[1][0]);
+  for (const to of [[2, 0], [0, -2], [-2, 1]]) {
+    const [left, right, circle, m] = draw("motor", to);
+    const [ax, ay] = left.at(-1), [bx, by] = right[0];
+    const x = (ax + bx) / 2, y = (ay + by) / 2, radius = Math.hypot(bx - ax, by - ay) / 2;
+    assert.ok(circle.every(([a, b]) => Math.abs(Math.hypot(a - x, b - y) - radius) < 1e-6));
+    assert.ok(m.every(([a, b]) => Math.hypot(a - x, b - y) < radius));
+    assert.ok(m[0][1] > m[1][1] && m[1][1] < m[2][1] && m[2][1] > m[3][1] && m[3][1] < m[4][1]);
+    assert.ok(m[1][0] < m[2][0] && m[2][0] < m[3][0]);
+  }
 });
 
 const stroke = (...points) => ({ points: points.map(([x, y]) => ({ x, y })), color: "#000", width: 1, opacity: 1, highlighter: false });
